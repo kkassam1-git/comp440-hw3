@@ -1,0 +1,96 @@
+{
+  "step": "0c",
+  "title": "Give it one search",
+  "session_id": null,
+  "conversations": [
+    "b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "The one-search baseline's answer is saved in runs/part0/",
+      "reached": true
+    },
+    {
+      "text": "Your answers are in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "Which Wikipedia page did it read? Quote the line of the output that shows it.",
+      "answer": "read(title='Terry Riley')",
+      "written_by": "the student"
+    },
+    {
+      "question": "Did that page settle the claim correctly? If not, why do you think the search led there?",
+      "answer": "No, the verdict says \"doesn't say\" but the claim is true. The page it read confirms the biruth date but does not link Riley to \"Persian Surgery Dervishes\". It searched the composer instead of the piece, it finds the biography instead.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "ran",
+      "text": "Looked at .workbench/0c.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-18T13:21:41-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "run the one-search baseline on the claim",
+      "time": "2026-12-18T13:22:02-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran check.py --method one-search",
+      "status": "ok",
+      "file": "runs/part0/one-search-1797621725.json",
+      "time": "2026-12-18T13:22:04-06:00"
+    },
+    {
+      "kind": "said",
+      "verdict": "doesn't say",
+      "reason": "The provided text does not mention a work called \"Persian Surgery Dervishes\", so it cannot confirm who composed it, although it does state that Terry Riley was born June 24, 1935.",
+      "lookups": 2,
+      "what": "Ran check.py --method one-search",
+      "file": "runs/part0/one-search-1797621725.json",
+      "expected": null,
+      "reached": [
+        "The one-search baseline's answer is saved in runs/part0/"
+      ],
+      "time": "2026-12-18T13:22:09-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i typed my answers, check them",
+      "time": "2026-12-18T13:24:50-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i typed the second answer, check again",
+      "reached": [
+        "Your answers are in WRITEUP.md"
+      ],
+      "time": "2026-12-18T13:30:07-06:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-18T13:21:43-06:00",
+      "kind": "status",
+      "text": "Waiting for you to ask for the one-search run"
+    },
+    {
+      "time": "2026-12-18T13:22:04-06:00",
+      "kind": "status",
+      "text": "Running the one-search baseline on the claim"
+    },
+    {
+      "time": "2026-12-18T13:22:10-06:00",
+      "kind": "status",
+      "text": "Waiting for your answers in WRITEUP.md"
+    }
+  ],
+  "turns": 4
+}

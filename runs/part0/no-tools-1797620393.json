@@ -1,0 +1,15 @@
+{
+ "claim": "The composer of \"Persian Surgery Dervishes\" was born on June 24, 1935.",
+ "verdict": "refuted",
+ "evidence": [],
+ "explanation": "Wikipedia's article on the composer (Ornette Coleman, I believe) gives his birth date as March 9, 1930, not June 24, 1935, though I'm not certain of the piece's attribution and haven't checked the article directly.",
+ "trace": [],
+ "steps": 0,
+ "tokens": {
+  "input": 121,
+  "output": 592
+ },
+ "cost_usd": 0.000308,
+ "seconds": 3.7731001377105713,
+ "method": "no-tools"
+}
