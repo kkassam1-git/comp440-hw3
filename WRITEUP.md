@@ -138,7 +138,7 @@ Predict the share of claims each version will get right (its verdict matches the
 | 
 How many lookups will the agent make per claim, on average? Why?
 
->It averaged about 7.1 in the first test then 7.8
+>It averaged about 7.1 in the first test then 7.8. Searching and reading are two turns, that makes 8 the lower bound for 4-article claims. I'm assuming additional lookups in case it walks into a wrong guess earlier on as we've seen. The 3-atrticle claims did not take more than the 2-article. My guess is about 10 for 4-article and 5-6 for 2 & 3 article.
 
 # Part 2: The agent against the baselines
 

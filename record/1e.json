@@ -24,7 +24,7 @@
     },
     {
       "question": "How many lookups will the agent make per claim, on average? Why?",
-      "answer": "It averaged about 7.1 in the first test then 7.8",
+      "answer": "It averaged about 7.1 in the first test then 7.8. Searching and reading are two turns, that makes 8 the lower bound for 4-article claims. I'm assuming additional lookups in case it walks into a wrong guess earlier on as we've seen. The 3-atrticle claims did not take more than the 2-article. My guess is about 10 for 4-article and 5-6 for 2 & 3 article.",
       "written_by": "the student"
     }
   ],
@@ -53,6 +53,18 @@
         "Your predictions and answer are in WRITEUP.md"
       ],
       "time": "2026-12-19T20:18:17-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i typed my predictions, check them",
+      "time": "2026-12-19T20:43:21-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Find the 1e section in WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T20:43:23-06:00"
     }
   ],
   "told_the_page": [
@@ -67,5 +79,5 @@
       "text": "Full run going; waiting for your predictions"
     }
   ],
-  "turns": 2
+  "turns": 3
 }

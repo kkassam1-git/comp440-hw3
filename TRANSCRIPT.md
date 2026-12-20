@@ -9,7 +9,7 @@ Claude's reasoning is left out. Don't edit it by hand; the page writes it again.
 <!-- transcript-session: b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f | 2026-12-13T23:23:44.562Z -->
 ## Session `b6b5aa6c` — 2026-12-13 23:23:44
 
-*54 user turns. Tool output shortened; reasoning omitted.*
+*55 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 Start step 0a.
@@ -2003,6 +2003,44 @@ okay the run has started
 Good. While it runs, fill in the predictions table under 1e in `WRITEUP.md`, in your editor, and answer the question about lookups. Remember to type each answer right after its `>`.
 
 You have `instructions.md` open in your editor. Leave it unchanged until the run ends, because the agent reads it again for every claim. If you want to check on the run, look at its terminal tab.
+
+**User:**
+okay i typed my predictions, check them
+
+**Claude:**
+- 🔧 `Bash` — grep -n "## 1e\.\|# Part 2" WRITEUP.md
+
+  ```
+  129:## 1e. Start the full run, and predict
+  143:# Part 2: The agent against the baselines
+  ```
+
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ```
+  129	## 1e. Start the full run, and predict
+  130	
+  131	Predict the share of claims each version will get right (its verdict matches the dataset's label), as a percentage. A guess is fine; the reasons are what I grade.
+  132	
+  133	| Version | 2 articles | 3 articles | 4 articles | Why you think so |
+  134	|---|---|---|---|---|
+  135	| No tools |60 |55 |50 | The model does carry knowledge of a good portion of these facts from training, however, it cannot check for wrong details in the HoVer claims. Shorter claims will be be...
+  136	| One search |50 |45 |40 | Should be lower on the longer claims, since one search does not look into as many pages, it probably will resorty to "doesn't say" which is still correct for not supp...
+  137	| Agent |75|70|60|8 of 12 dev claims were and since it follows a chain across pages - it does fairly bad on the 4 article claims. I am guessing a general drop with the larger sample when dealin...
+  138	| 
+  139	How many lookups will the agent make per claim, on average? Why?
+  140	
+  ... (2 more lines)
+  ```
+
+I looked at the 1e section. Both parts have answers, and the numbers you took from earlier runs match their output: 8 of 12, and 7.1 then 7.8 lookups. I'm not judging your predictions or reasons, because they're yours.
+
+There are two small formatting problems in the table:
+
+- **Line 137 (the Agent row):** it doesn't end with `|`, so its "Why you think so" cell isn't closed. Add ` |` at the end of the line.
+- **Line 138:** it holds only `| `, right above the lookups question. That can make the question look like part of the table. Delete the `|` so the line is blank.
+
+Fix those in your editor and save. Keep the run's terminal tab open until it ends with two tables. After that, this is a good place to stop for the day.
 
 <!-- end-session: b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f -->
 
