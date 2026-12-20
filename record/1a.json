@@ -5,36 +5,36 @@
   "conversations": [
     "b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f"
   ],
-  "complete": false,
+  "complete": true,
   "checkpoints": [
     {
       "text": "Your outline is in WRITEUP.md",
-      "reached": false
+      "reached": true
     },
     {
       "text": "Your loop in my_loop.py passes every rule of the check",
-      "reached": false
+      "reached": true
     },
     {
       "text": "Your answers are in WRITEUP.md",
-      "reached": false
+      "reached": true
     }
   ],
   "answers": [
     {
       "question": "Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.",
-      "answer": "",
-      "written_by": null
+      "answer": "Remember: messages until now (start with the claim).\n\nRepeat: \n    Send messages to the model and wait for reply.\n    Reply is added to messagess.\n    If reply provides answer, stop.\n    If 12 lookup limit is reach, stop with no verdict.\n    For every lookup asked for by the reply:\n        run, hold what it returns, and count it.\n    Check if all lookups in the reply have run, add all results to messages.",
+      "written_by": "the student"
     },
     {
       "question": "List each thing your loop remembers from one turn to the next, and say what would go wrong without it.",
-      "answer": "",
-      "written_by": null
+      "answer": "It remembers the whole converatoin so far, the messages, starting from the calim. It does not remember anything between the calls making this an important addition, or it would simply run the first search until the limit. The number of loops made so far - without this it has no way to know the limit has been hit. It would keep looking, wasting time and token. The resutlts from the current reply, held until every lookup in the reply had run. Without this, each resul would go as its own message, the original rule 2 which my first outline broke.",
+      "written_by": "the student"
     },
     {
       "question": "Now open `reference_loop.py` and compare it with your loop. Describe one difference in implementation and the resulting effects on agent behavior.",
-      "answer": "",
-      "written_by": null
+      "answer": "My first outline checked the limit after running for lookups. The reference checks before running them. With my approach, the agent would stop at the 12th lookup - not seeing the results from that iteration. The reference adds another turn to take into account the 12th lookup, only stopping after that.",
+      "written_by": "the student"
     }
   ],
   "record": [
@@ -43,7 +43,114 @@
       "text": "Looked at .workbench/1a.md",
       "status": "ok",
       "file": null,
+      "reached": [
+        "Your outline is in WRITEUP.md"
+      ],
       "time": "2026-12-18T13:43:16-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "translate my outline",
+      "time": "2026-12-18T13:59:19-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Find the 1a section in WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-18T13:59:21-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Edited my_loop.py",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-18T13:59:38-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "run the check",
+      "time": "2026-12-18T14:00:18-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran check_loop.py",
+      "status": "error",
+      "file": null,
+      "time": "2026-12-18T14:00:20-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "translate my outline again",
+      "time": "2026-12-18T14:03:54-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Looked at a git diff",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-18T14:03:56-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Edited my_loop.py",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-18T14:04:01-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "run the check",
+      "time": "2026-12-18T14:04:15-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran check_loop.py",
+      "status": "error",
+      "file": null,
+      "time": "2026-12-18T14:04:16-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "translate my outline again",
+      "time": "2026-12-18T14:05:58-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Edited my_loop.py",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-18T14:06:04-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "check",
+      "time": "2026-12-18T14:06:35-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran check_loop.py",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "Your loop in my_loop.py passes every rule of the check"
+      ],
+      "time": "2026-12-18T14:06:37-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i typed my answers, check them",
+      "reached": [
+        "Your answers are in WRITEUP.md"
+      ],
+      "time": "2026-12-19T15:18:56-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Listed files",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T15:19:31-06:00"
     }
   ],
   "told_the_page": [
@@ -51,7 +158,57 @@
       "time": "2026-12-18T13:43:18-06:00",
       "kind": "status",
       "text": "Waiting for your outline in WRITEUP.md"
+    },
+    {
+      "time": "2026-12-18T13:59:40-06:00",
+      "kind": "status",
+      "text": "Translated your outline into my_loop.py"
+    },
+    {
+      "time": "2026-12-18T14:00:20-06:00",
+      "kind": "status",
+      "text": "Running the check on your loop"
+    },
+    {
+      "time": "2026-12-18T14:00:23-06:00",
+      "kind": "status",
+      "text": "Waiting for you to rework your outline"
+    },
+    {
+      "time": "2026-12-18T14:04:02-06:00",
+      "kind": "status",
+      "text": "Translated your new outline into my_loop.py"
+    },
+    {
+      "time": "2026-12-18T14:04:16-06:00",
+      "kind": "status",
+      "text": "Running the check on your loop"
+    },
+    {
+      "time": "2026-12-18T14:04:19-06:00",
+      "kind": "status",
+      "text": "Waiting for you to rework your outline"
+    },
+    {
+      "time": "2026-12-18T14:06:06-06:00",
+      "kind": "status",
+      "text": "Translated your new outline into my_loop.py"
+    },
+    {
+      "time": "2026-12-18T14:06:37-06:00",
+      "kind": "status",
+      "text": "Running the check on your loop"
+    },
+    {
+      "time": "2026-12-18T14:06:39-06:00",
+      "kind": "status",
+      "text": "Loop passes; waiting for your two answers"
+    },
+    {
+      "time": "2026-12-19T15:19:31-06:00",
+      "kind": "status",
+      "text": "Step 1a answers are in WRITEUP.md"
     }
   ],
-  "turns": 1
+  "turns": 9
 }

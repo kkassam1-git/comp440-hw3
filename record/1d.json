@@ -1,0 +1,109 @@
+{
+  "step": "1d",
+  "title": "Write the agent's instructions",
+  "session_id": null,
+  "conversations": [
+    "b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\"",
+      "reached": true
+    },
+    {
+      "text": "The second run on your 12 development claims is saved",
+      "reached": true
+    },
+    {
+      "text": "Your answer is in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "What changed in the agent's traces after you wrote your instructions? Give one claim as an example.",
+      "answer": "Accuracy does not change but the agent's behavior does. More lookupsper claim were made (7.8 vs 7.1), which fits the intrsuctions to check every piece of the claim and follow leads. The verdict changes from reduted to does not say on \"The quartets that released One Thousand Years of Trouble and Vector were both a rock band.\" Before the agents decided that progressive metal is not a rokc band and refuted the claim. THis time, it judges profressive metal as rock loosely and goes with does not say since neither of the pages calls either band a quartet (fitting the new instructions). It also quoted Haken's \"Vector and Virus\" section.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "ran",
+      "text": "Looked at .workbench/1d.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T19:49:43-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i wrote my instructions, check them",
+      "time": "2026-12-19T19:59:58-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Looked at a git diff",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\""
+      ],
+      "time": "2026-12-19T20:00:00-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "run the agent on my development claims again",
+      "time": "2026-12-19T20:00:23-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran evaluate.py data/dev.jsonl --methods agent",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "The second run on your 12 development claims is saved",
+        "Your answer is in WRITEUP.md"
+      ],
+      "time": "2026-12-19T20:00:25-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "i added it",
+      "time": "2026-12-19T20:14:17-06:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-19T19:49:45-06:00",
+      "kind": "status",
+      "text": "Waiting for your instructions in instructions.md"
+    },
+    {
+      "time": "2026-12-19T20:00:02-06:00",
+      "kind": "checkpoint",
+      "n": 1,
+      "text": "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\""
+    },
+    {
+      "time": "2026-12-19T20:00:02-06:00",
+      "kind": "status",
+      "text": "Instructions changed; waiting to run the agent again"
+    },
+    {
+      "time": "2026-12-19T20:00:25-06:00",
+      "kind": "status",
+      "text": "Running the agent on your 12 development claims"
+    },
+    {
+      "time": "2026-12-19T20:01:20-06:00",
+      "kind": "status",
+      "text": "Waiting for you to compare the two runs"
+    },
+    {
+      "time": "2026-12-19T20:14:20-06:00",
+      "kind": "status",
+      "text": "Step 1d answer is in WRITEUP.md"
+    }
+  ],
+  "turns": 4
+}

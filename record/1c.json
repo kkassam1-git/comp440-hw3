@@ -1,0 +1,140 @@
+{
+  "step": "1c",
+  "title": "Watch the agent work",
+  "session_id": null,
+  "conversations": [
+    "b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "The agent's run on your 12 development claims is saved",
+      "reached": true
+    },
+    {
+      "text": "Your table and answer are in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "List the three traces you read closely. At least one should be a claim the agent got wrong (if it got any wrong).",
+      "answer": "1 | Myles Kennedy and Robert Palmer, share | Myles Kennedy, Robert Palmer (singer) | Yes (Supported) | Mostly. Both articles were read and it quotes the lead. It mentions that the musician is never stated for Palmer but implied. One of the three occupations is inference.\n2 | Scotland holds both this landmark and Cowie | Catterline (read); Cowie Castle and Fetteresso Castle (not read) | Yes (doesn't say) | No, it did not. It never worked out what the landmark was. The catterline page explicitly reads the name Fettereso Castle as a general feature of the area. It instead search for East Catterline three times. Does not say counts as not supported, so it still technically did not fail.\n3 | This organism and the genus Ginseng belongs to | Ginseng, Port McArthur Tidal Wetlands System (read); Panax, Carpentaria (not read) | No (no verdict, ran out at 12 lookups, label supported) | No, it had parts of the answer but never made the link between them. It read that ginseng is in the genus Panax and that the wetlands are on the Gulf of Carpentaria, thus making the organism Carpentaria. Never checked if it is a plant genus, it just decided that it was an animal. Also used lookups on pages that do not exist.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Which trace did you find most interesting, and what did the agent do well or badly in it?",
+      "answer": "Ginseng claim is definitely the most interseting, the agent ran out of lookups on a claim which is supported in the dataset, while it had read all the facts it needed. It never checked if Carpenteria was a plant genus and simply assumed it was an animal, and went on to look for gulfs named after birds, fish, and crabs. Simply searching for Carpenteria would have pointed it in the right direction.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "ran",
+      "text": "Looked at .workbench/1c.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T17:42:08-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "run the agent on my development claims",
+      "time": "2026-12-19T17:42:28-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Looked at a git diff",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T17:42:30-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran evaluate.py data/dev.jsonl --methods agent",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "The agent's run on your 12 development claims is saved"
+      ],
+      "time": "2026-12-19T17:42:31-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i filled in the table",
+      "time": "2026-12-19T17:58:35-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Find the 1c section in WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T17:58:36-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Find the line for the Scotland claim in the run",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T17:58:42-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Find the line for the dynasty claim in the run",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T17:58:42-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Find the line for the Myles Kennedy claim in the run",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T17:58:43-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "List each claim's number of articles in the run, in order",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T17:58:45-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "List each claim's number of articles in the run, in order",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T17:58:46-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i fixed it, check again",
+      "reached": [
+        "Your table and answer are in WRITEUP.md"
+      ],
+      "time": "2026-12-19T19:49:16-06:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-19T17:42:09-06:00",
+      "kind": "status",
+      "text": "Waiting for you to ask for the development run"
+    },
+    {
+      "time": "2026-12-19T17:42:31-06:00",
+      "kind": "status",
+      "text": "Running the agent on your 12 development claims"
+    },
+    {
+      "time": "2026-12-19T17:43:22-06:00",
+      "kind": "status",
+      "text": "Waiting for you to read three traces"
+    },
+    {
+      "time": "2026-12-19T19:49:20-06:00",
+      "kind": "status",
+      "text": "Step 1c table and answer are in WRITEUP.md"
+    }
+  ],
+  "turns": 4
+}

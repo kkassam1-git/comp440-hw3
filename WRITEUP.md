@@ -65,15 +65,27 @@ The Background and an example outline are under 1a on the homework page, and in 
 Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.
 
 ```
+Remember: messages until now (start with the claim).
+
+Repeat: 
+    Send messages to the model and wait for reply.
+    Reply is added to messagess.
+    If reply provides answer, stop.
+    If 12 lookup limit is reach, stop with no verdict.
+    For every lookup asked for by the reply:
+        run, hold what it returns, and count it.
+    Check if all lookups in the reply have run, add all results to messages.
+
 ```
 
 List each thing your loop remembers from one turn to the next, and say what would go wrong without it.
 
->
+>It remembers the whole converatoin so far, the messages, starting from the calim. It does not remember anything between the calls making this an important addition, or it would simply run the first search until the limit. The number of loops made so far - without this it has no way to know the limit has been hit. It would keep looking, wasting time and token. The resutlts from the current reply, held until every lookup in the reply had run. Without this, each resul would go as its own message, the original rule 2 which my first outline broke.
 
 Now open `reference_loop.py` and compare it with your loop. Describe one difference in implementation and the resulting effects on agent behavior.
 
->
+> My first outline checked the limit after running for lookups. The reference checks before running them. With my approach, the agent would stop at the 12th lookup - not seeing the results from that iteration. The reference adds another turn to take into account the 12th lookup, only stopping after that.
+
 
 ## 1b. Be the agent
 
@@ -83,11 +95,16 @@ List your lookups, in order. Ask Claude to paste every column but the last from 
 
 | # | Tool | What you asked for | Why you chose it |
 |---|---|---|---|
-| 1 | | | |
+| 1 | search | Vic & Anthony's Steakhouse | Started from the nmae in the claim to see the restaurants ties to Casinos. Golden nuggest Lake Charles showed up and that Landry's is the owner, however not sure whether other locations too.|
+| 2 | read | Vic & Anthony's Steakhouse | Read the restaurant's own page to get the locations. The list had three Golden Nugget Casions, needed California Club to tell which one the claim actually means.|
+| 3 | search | California Club Casino | Search for the club itself to find the casino it was combined with instead of reading all three of the Golden Nugget Pages.|
+| 4 | read | California Club (casino) |  The search cut off before the part about what happened to the club. Page mentions how it was combined into the Golden Nuggest after Wynn's purchase of the entity, which leads to the Las Vegas location.|
+| 5 | read | GOlden Nugget Las Vegas | This was an accidental lookup, due to spelling error.|
+| 6 | read | Golden Nugget Las Vegas |  Retried the earlier lookup. This page says the property is owned and operated by Landry and it's in Las Vegas - covering the claim.|
 
 What is your verdict on the claim, and which sentence or sentences from what you read is it based on?
 
->
+> Verdict is supported.(1) The restaurant is at Golden Nugget casino: Vic & Anthony's is an American steakhouse restaurant chain with locations in Downtown Houston, and inside the Golden Nugget Casinos in Las Vegas, Atlantic City and Lake Charles." (Vic & Anthony's Steakhouse). (2) Club was combined: The California Club was combined into the Golden Nugget shortly after the purchase by Wynn. (3) American casino owned by Landry's:The Golden Nugget Las Vegas is a luxury hotel and casino located in downtown Las Vegas, Nevada, United States. The property is owned and operated by Landry's, Inc.
 
 ## 1c. Watch the agent work
 
@@ -95,19 +112,19 @@ List the three traces you read closely. At least one should be a claim the agent
 
 | # | Claim (first few words) | Articles | Did it match the dataset's label? | Did it get there for a good reason? Why or why not |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 |Myles Kennedy and Robert Palmer, share|Myles Kennedy, Robert Palmer (singer) | Yes (Supported) |Mostly. Both articles were read and it quotes the lead. It mentions that the musician is never stated for Palmer but implied. One of the three occupations is inference. |
+| 2 | Scotland holds both this landmark and Cowie | Catterline (read); Cowie Castle and Fetteresso Castle (not read) |Yes (doesn't say) |No, it did not. It never worked out what the landmark was. The catterline page explicitly reads the name Fettereso Castle as a general feature of the area. It instead search for East Catterline three times. Does not say counts as not supported, so it still technically did not fail. |
+| 3 |This organism and the genus Ginseng belongs to| Ginseng, Port McArthur Tidal Wetlands System (read); Panax, Carpentaria (not read)| No (no verdict, ran out at 12 lookups, label supported) | No, it had parts of the answer but never made the link between them. It read that ginseng is in the genus Panax and that the wetlands are on the Gulf of Carpentaria, thus making the organism Carpentaria. Never checked if it is a plant genus, it just decided that it was an animal. Also used lookups on pages that do not exist. |
 
 Which trace did you find most interesting, and what did the agent do well or badly in it?
 
->
+>Ginseng claim is definitely the most interseting, the agent ran out of lookups on a claim which is supported in the dataset, while it had read all the facts it needed. It never checked if Carpenteria was a plant genus and simply assumed it was an animal, and went on to look for gulfs named after birds, fish, and crabs. Simply searching for Carpenteria would have pointed it in the right direction.
 
 ## 1d. Write the agent's instructions
 
 What changed in the agent's traces after you wrote your instructions? Give one claim as an example.
 
->
+>Accuracy does not change but the agent's behavior does. More lookupsper claim were made (7.8 vs 7.1), which fits the intrsuctions to check every piece of the claim and follow leads. The verdict changes from reduted to does not say on "The quartets that released One Thousand Years of Trouble and Vector were both a rock band." Before the agents decided that progressive metal is not a rokc band and refuted the claim. THis time, it judges profressive metal as rock loosely and goes with does not say since neither of the pages calls either band a quartet (fitting the new instructions). It also quoted Haken's "Vector and Virus" section.
 
 ## 1e. Start the full run, and predict
 
@@ -115,13 +132,13 @@ Predict the share of claims each version will get right (its verdict matches the
 
 | Version | 2 articles | 3 articles | 4 articles | Why you think so |
 |---|---|---|---|---|
-| No tools | | | | |
-| One search | | | | |
-| Agent | | | | |
-
+| No tools |60 |55 |50 | The model does carry knowledge of a good portion of these facts from training, however, it cannot check for wrong details in the HoVer claims. Shorter claims will be better predicitons than those with longer factual reasoning required |
+| One search |50 |45 |40 | Should be lower on the longer claims, since one search does not look into as many pages, it probably will resorty to "doesn't say" which is still correct for not supported cliams. |
+| Agent |75|70|60|8 of 12 dev claims were and since it follows a chain across pages - it does fairly bad on the 4 article claims. I am guessing a general drop with the larger sample when dealing with the 2 and 3 article claims.
+| 
 How many lookups will the agent make per claim, on average? Why?
 
->
+>It averaged about 7.1 in the first test then 7.8
 
 # Part 2: The agent against the baselines
 

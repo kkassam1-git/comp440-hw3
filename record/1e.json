@@ -1,0 +1,71 @@
+{
+  "step": "1e",
+  "title": "Start the full run, and predict",
+  "session_id": null,
+  "conversations": [
+    "b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "The full run has started",
+      "reached": true
+    },
+    {
+      "text": "Your predictions and answer are in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "Predict the share of claims each version will get right (its verdict matches the dataset's label), as a percentage. A guess is fine; the reasons are what I grade.",
+      "answer": "No tools | 60 | 55 | 50 | The model does carry knowledge of a good portion of these facts from training, however, it cannot check for wrong details in the HoVer claims. Shorter claims will be better predicitons than those with longer factual reasoning required\nOne search | 50 | 45 | 40 | Should be lower on the longer claims, since one search does not look into as many pages, it probably will resorty to \"doesn't say\" which is still correct for not supported cliams.\nAgent | 75 | 70 | 60 | 8 of 12 dev claims were and since it follows a chain across pages - it does fairly bad on the 4 article claims. I am guessing a general drop with the larger sample when dealing with the 2 and 3 article claims.",
+      "written_by": "the student"
+    },
+    {
+      "question": "How many lookups will the agent make per claim, on average? Why?",
+      "answer": "It averaged about 7.1 in the first test then 7.8",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "ran",
+      "text": "Looked at .workbench/1e.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T20:17:05-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Listed files",
+      "status": "error",
+      "file": null,
+      "reached": [
+        "The full run has started"
+      ],
+      "time": "2026-12-19T20:17:06-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay the run has started",
+      "reached": [
+        "Your predictions and answer are in WRITEUP.md"
+      ],
+      "time": "2026-12-19T20:18:17-06:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-19T20:17:07-06:00",
+      "kind": "status",
+      "text": "Waiting for you to start the full run"
+    },
+    {
+      "time": "2026-12-19T20:18:19-06:00",
+      "kind": "status",
+      "text": "Full run going; waiting for your predictions"
+    }
+  ],
+  "turns": 2
+}
