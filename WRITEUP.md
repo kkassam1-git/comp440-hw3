@@ -135,7 +135,7 @@ Predict the share of claims each version will get right (its verdict matches the
 | No tools |60 |55 |50 | The model does carry knowledge of a good portion of these facts from training, however, it cannot check for wrong details in the HoVer claims. Shorter claims will be better predicitons than those with longer factual reasoning required |
 | One search |50 |45 |40 | Should be lower on the longer claims, since one search does not look into as many pages, it probably will resorty to "doesn't say" which is still correct for not supported cliams. |
 | Agent |75|70|60|8 of 12 dev claims were and since it follows a chain across pages - it does fairly bad on the 4 article claims. I am guessing a general drop with the larger sample when dealing with the 2 and 3 article claims.|
- 
+
 How many lookups will the agent make per claim, on average? Why?
 
 >It averaged about 7.1 in the first test then 7.8. Searching and reading are two turns, that makes 8 the lower bound for 4-article claims. I'm assuming additional lookups in case it walks into a wrong guess earlier on as we've seen. The 3-atrticle claims did not take more than the 2-article. My guess is about 10 for 4-article and 5-6 for 2 & 3 article.
@@ -147,19 +147,38 @@ How many lookups will the agent make per claim, on average? Why?
 Ask Claude to paste the report of your full run, from `runs/part2/report.txt`, into the empty block below.
 
 ```
+Share of claims where the verdict matched the label:
+
+                          no-tools  one-search       agent
+HoVer, 2 articles         20/34       16/34       20/34   
+HoVer, 3 articles         23/33       17/33       25/33   
+HoVer, 4 articles         18/33       17/33       19/33   
+All                       61/100      50/100      64/100  
+
+HoVer, supported          16/50        1/50       28/50   
+HoVer, not supported      45/50       49/50       36/50   
+
+Average per claim:
+
+                         lookups   seconds
+no-tools                     0.0       3.7
+one-search                   2.0       4.6
+agent                        5.1       9.0
+
+1 runs gave no verdict (for example a refusal, or out of lookups). They count as wrong. The results viewer lists them on this run's page, under "Claims with no verdict, or that stopped with an error".
 ```
 
 How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.
 
->
+>The overall ranking matched what I expected (agent at 64%, no tools at 61%, and one search at 50%), but my article-count predictions were off. I was furthest off on the agent's 2-article claims: I predicted 75%, and it was much lower at 59%, the same as no tools. The 3- and 4-article claims were closer, at 76% vs 70% and 58% vs 60%. Unlike what I expected, no tools did better on 3-article claims, at 70% vs my 55%. I predicted drops on longer claims for one search, but its results stayed flat across the categories. For lookups, I predicted about 10 for 4-article claims and 5 to 6 for 2- and 3-article claims. The agent averaged 6.0 on 4-article claims and about 4.7 on the others (5.1 overall), so it stopped much sooner than I expected on the longest claims
 
 Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?
 
->
+>It does not. HTe agents beats one serach by 4 claims on 2-article claims at 59% vs 47%, 8 on 3-article at 76% vs 52%, and 2 on 4-article claims at 58% vs 52%. Since one serach mostly answers doesn't say, it only marked 1 of 50 supported claims as supported. It scores the share of false claims in each group regardless of length and complexity. The agent does better on the supported claims but falls short on non-supported ones - it accepts false claims from time to time. Multiple of those misses belong to the 4-artticle category where it answer pre-checking every piece. 
 
 The no-tools baseline read nothing. How did it do, and what does that tell you about these claims?
 
->
+>It had 61%, only 3 claims behind the agent. These claims are half false, it matches 45 of 50 as not-supported. Even looking at longer claims, tendency to doubt claims scores fairly well since that gets you to about 50% of the claims anyways without reasoning through the steps. It also, of course, knows many of these facts from its training.
 
 ## 2b. Check the evidence yourself
 
@@ -167,19 +186,19 @@ Fill in one row for each of the first five claims in your full run, in the order
 
 | # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Greg Rolie and Rob Tyner, are not a keyboardist|Refuted |No |Yes | The quote "Gregg Alan Rolie is an American keyboardits," is contradictory to the claim. Supported here works if both of them are not keyboardists. The agent's reasoning seems sound overall.|
+| 2 | Patrick Mercer was suspended in April|r Refuted |No |Yes |Confirms the parts about Jenrick byeing Eye manor and winning the Newark seat and Fiona Jones winning Newark in 1997. In the first part, it quotes that report called for a 6-month suspension and Mercer resigned before that. The agent, therefore, reads this strictly but still backs it with relevant quotes. |
+| 3 | Queen Medb of Connacht made her invasion |supported |Yes |Mostly |It quotes the Táin as a war against Ulster by Queen Medb of Connacht and that Ulster Scots is the dialect of Scots spoken in parts of Ulster. None of the quotes mention Ulster being in the north part of Ireland, that seems to be pulled from the model's own training. It did note that Wikipedia does not call Ulster another lanugage but a dialect. |
+| 4 | John McTiernan is the director of 1999 American heist film | Refuted |Yes |Yes |It quote's that the film was directed by John McTiernan and stars Pierce Brosnan, Rene Russo, and Dennis Leary. It accepts that it never confirmed J. Paul Boehmer's role and used three lookups on sections that did not add to the testing of the claim. |
+| 5 | The Formula One World Champion is the winner of the 1963 Lombank Trophy| Supported | Yes| Yes | It quotes that the race was won by British driver Graham Hill who won two Formula One World Drivers' Championship Titles. It does include how if champion referes to Jim Clark instad, then the claim is false. |
 
 Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?
 
->
+>Three of five matched the dataset's label (rows 3,4,5). THe quoted evidence supports the verdict. Row 3, however, relies on a fact pulled from memory. Interestingly, in row 1 the claim's wording says Rolie is not a keyboardist, but the agent still quotes that he is. The dataset labels are more vague in these cases, making the reasoning fairly sound.
 
 Is accuracy alone a good measure of this agent? Why or why not?
 
->
+> Alone, it is not a good measure of an agent. Accuracy only looks into whether a verdict matches the dataset label, not the vidence finding process behind it that the agent carried ouit. It is not nuanced enought to count vagueness pointed by agent's in its choice of verdict and does not look into how the verdict is backed by quotes from pages the agent has read/not read.
 
 # Part 3 (extra credit): Why the agent fails, and one change
 

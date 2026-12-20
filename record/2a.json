@@ -5,7 +5,7 @@
   "conversations": [
     "b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f"
   ],
-  "complete": false,
+  "complete": true,
   "checkpoints": [
     {
       "text": "The full run is finished",
@@ -13,29 +13,29 @@
     },
     {
       "text": "The report and your answers are in WRITEUP.md",
-      "reached": false
+      "reached": true
     }
   ],
   "answers": [
     {
       "question": "Ask Claude to paste the report of your full run, from `runs/part2/report.txt`, into the empty block below.",
-      "answer": "",
-      "written_by": null
+      "answer": "Share of claims where the verdict matched the label:\n\n                          no-tools  one-search       agent\nHoVer, 2 articles         20/34       16/34       20/34   \nHoVer, 3 articles         23/33       17/33       25/33   \nHoVer, 4 articles         18/33       17/33       19/33   \nAll                       61/100      50/100      64/100  \n\nHoVer, supported          16/50        1/50       28/50   \nHoVer, not supported      45/50       49/50       36/50   \n\nAverage per claim:\n\n                         lookups   seconds\nno-tools                     0.0       3.7\none-search                   2.0       4.6\nagent                        5.1       9.0\n\n1 runs gave no verdict (for example a refusal, or out of lookups). They count as wrong. The results viewer lists them on this run's page, under \"Claims with no verdict, or that stopped with an error\".",
+      "written_by": "Claude, in 2a's session"
     },
     {
       "question": "How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.",
-      "answer": "",
-      "written_by": null
+      "answer": "The overall ranking matched what I expected (agent at 64%, no tools at 61%, and one search at 50%), but my article-count predictions were off. I was furthest off on the agent's 2-article claims: I predicted 75%, and it was much lower at 59%, the same as no tools. The 3- and 4-article claims were closer, at 76% vs 70% and 58% vs 60%. Unlike what I expected, no tools did better on 3-article claims, at 70% vs my 55%. I predicted drops on longer claims for one search, but its results stayed flat across the categories. For lookups, I predicted about 10 for 4-article claims and 5 to 6 for 2- and 3-article claims. The agent averaged 6.0 on 4-article claims and about 4.7 on the others (5.1 overall), so it stopped much sooner than I expected on the longest claims",
+      "written_by": "the student"
     },
     {
       "question": "Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?",
-      "answer": "",
-      "written_by": null
+      "answer": "It does not. HTe agents beats one serach by 4 claims on 2-article claims at 59% vs 47%, 8 on 3-article at 76% vs 52%, and 2 on 4-article claims at 58% vs 52%. Since one serach mostly answers doesn't say, it only marked 1 of 50 supported claims as supported. It scores the share of false claims in each group regardless of length and complexity. The agent does better on the supported claims but falls short on non-supported ones - it accepts false claims from time to time. Multiple of those misses belong to the 4-artticle category where it answer pre-checking every piece.",
+      "written_by": "the student"
     },
     {
       "question": "The no-tools baseline read nothing. How did it do, and what does that tell you about these claims?",
-      "answer": "",
-      "written_by": null
+      "answer": "It had 61%, only 3 claims behind the agent. These claims are half false, it matches 45 of 50 as not-supported. Even looking at longer claims, tendency to doubt claims scores fairly well since that gets you to about 50% of the claims anyways without reasoning through the steps. It also, of course, knows many of these facts from its training.",
+      "written_by": "the student"
     }
   ],
   "record": [
@@ -59,6 +59,38 @@
       "status": "ok",
       "file": null,
       "time": "2026-12-19T20:50:02-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "paste the report into WRITEUP.md",
+      "time": "2026-12-19T20:53:11-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Find the 2a section in WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T20:53:13-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Edited WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T20:53:18-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i typed my answers, check them",
+      "reached": [
+        "The report and your answers are in WRITEUP.md"
+      ],
+      "time": "2026-12-19T21:12:52-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i fixed them, check again",
+      "time": "2026-12-19T21:29:22-06:00"
     }
   ],
   "told_the_page": [
@@ -71,7 +103,12 @@
       "time": "2026-12-19T20:50:04-06:00",
       "kind": "status",
       "text": "Run finished; waiting for you to ask for the report"
+    },
+    {
+      "time": "2026-12-19T20:53:19-06:00",
+      "kind": "status",
+      "text": "Report pasted; waiting for your three answers"
     }
   ],
-  "turns": 1
+  "turns": 4
 }

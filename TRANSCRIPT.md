@@ -9,7 +9,7 @@ Claude's reasoning is left out. Don't edit it by hand; the page writes it again.
 <!-- transcript-session: b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f | 2026-12-13T23:23:44.562Z -->
 ## Session `b6b5aa6c` — 2026-12-13 23:23:44
 
-*58 user turns. Tool output shortened; reasoning omitted.*
+*61 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 Start step 0a.
@@ -2145,6 +2145,138 @@ Start step 2a. Read .workbench/2a.md and follow it from now on, in place of your
 I'm now on step 2a.
 
 In this step you find out how often each of the three versions matched the dataset's label on your 100 evaluation claims, and compare those numbers with your 1e predictions. Your full run has finished: `runs/part2/report.txt` is there. When you're ready, ask me to paste the report into `WRITEUP.md`.
+
+**User:**
+paste the report into WRITEUP.md
+
+**Claude:**
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/runs/part2/report...
+
+  ```
+  1	Share of claims where the verdict matched the label:
+  2	
+  3	                          no-tools  one-search       agent
+  4	HoVer, 2 articles         20/34       16/34       20/34   
+  5	HoVer, 3 articles         23/33       17/33       25/33   
+  6	HoVer, 4 articles         18/33       17/33       19/33   
+  7	All                       61/100      50/100      64/100  
+  8	
+  9	HoVer, supported          16/50        1/50       28/50   
+  10	HoVer, not supported      45/50       49/50       36/50   
+  11	
+  12	Average per claim:
+  ... (8 more lines)
+  ```
+
+- 🔧 `Bash` — grep -n "## 2a\.\|## 2b\." WRITEUP.md
+
+  ```
+  145:## 2a. Compare accuracy
+  164:## 2b. Check the evidence yourself
+  ```
+
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ````
+  145	## 2a. Compare accuracy
+  146	
+  147	Ask Claude to paste the report of your full run, from `runs/part2/report.txt`, into the empty block below.
+  148	
+  149	```
+  150	```
+  151	
+  152	How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.
+  153	
+  154	>
+  155	
+  156	Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?
+  ... (7 more lines)
+  ````
+
+- 🔧 `Edit` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ```
+  The file /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md has been updated successfully.
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 2a status "Report pasted; waiting for your three answers"
+
+  ```
+  The page now says: Report pasted; waiting for your three answers
+  ```
+
+I pasted the report from `runs/part2/report.txt`, word for word, into the empty block under 2a in `WRITEUP.md`. Here it is:
+
+```
+Share of claims where the verdict matched the label:
+
+                          no-tools  one-search       agent
+HoVer, 2 articles         20/34       16/34       20/34   
+HoVer, 3 articles         23/33       17/33       25/33   
+HoVer, 4 articles         18/33       17/33       19/33   
+All                       61/100      50/100      64/100  
+
+HoVer, supported          16/50        1/50       28/50   
+HoVer, not supported      45/50       49/50       36/50   
+
+Average per claim:
+
+                         lookups   seconds
+no-tools                     0.0       3.7
+one-search                   2.0       4.6
+agent                        5.1       9.0
+
+1 runs gave no verdict (for example a refusal, or out of lookups). They count as wrong. The results viewer lists them on this run's page, under "Claims with no verdict, or that stopped with an error".
+```
+
+Next, open "Results" at the top of the homework page, then "runs/part2", and read "Accuracy". Then type your answers to the three 2a questions in `WRITEUP.md`, in your editor. You don't need to reply here.
+
+**User:**
+okay i typed my answers, check them
+
+**Claude:**
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ```
+  170	
+  171	How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.
+  172	
+  173	>THe overall ranking matched what i expected (agent was at 64%, no tools 61%, and one search at 50%). The article count predictions were off. I was furthest off on the 2-article one. I predicte...
+  174	
+  175	Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?
+  176	
+  177	>It does not. HTe agents beats one serach by 4 claims on 2-article claims at 59% vs 47%, 8 on 3-article at 76% vs 52%, and 2 on 4-article claims at 58% vs 52%. Since one serach mostly answers d...
+  178	
+  179	The no-tools baseline read nothing. How did it do, and what does that tell you about these claims?
+  180	
+  181	>It had 61%, only 3 claims behind the agent. These claims are half false, it matches 45 of 50 as not-supported. Even looking at longer claims, tendency to doubt claims scores fairly well since ...
+  ... (4 more lines)
+  ```
+
+I checked every number in your three 2a answers against the report and your 1e predictions. I'm not judging the answers themselves, because they're yours. All three are in place, each right after its `>`.
+
+Every count and percentage from the run matches the report. Two numbers don't match your 1e predictions:
+
+- **Line 173, "70% vs 50%" for no-tools on 3-article claims:** your 1e table predicted **55** for no-tools on 3-article claims. The 50 in that table is your no-tools prediction for 4-article claims.
+- **Line 173, "I predicted about 8 lookups per claim":** your 1e answer on line 141 says "about 10 for 4-article and 5-6 for 2 & 3 article". It mentions 8 only as "the lower bound for 4-article claims."
+
+Whether to change either one is your call, in your editor. After that, the next step is 2b. Start it from the homework page: paste its prompt into this chat, or use its command for a new session.
+
+**User:**
+okay i fixed them, check again
+
+**Claude:**
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ```
+  173	>The overall ranking matched what I expected (agent at 64%, no tools at 61%, and one search at 50%), but my article-count predictions were off. I was furthest off on the agent's 2-article claim...
+  ```
+
+Both fixes are in. Line 173 now gives 55% as your no-tools prediction for 3-article claims, and your lookup predictions as "about 10 for 4-article claims and 5 to 6 for 2- and 3-article claims." Both match your 1e answers.
+
+One thing to know about the new sentence: the report gives only the agent's overall average, 5.1 lookups. It doesn't break lookups down by number of articles, so I can't check your figures of 6.0 and about 4.7 against it. If you took them from the results viewer, check that they match what it shows there.
+
+After that, the next step is 2b. Start it from the homework page: paste its prompt into this chat, or use its command for a new session.
 
 <!-- end-session: b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f -->
 
