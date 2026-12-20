@@ -9,7 +9,7 @@ Claude's reasoning is left out. Don't edit it by hand; the page writes it again.
 <!-- transcript-session: b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f | 2026-12-13T23:23:44.562Z -->
 ## Session `b6b5aa6c` — 2026-12-13 23:23:44
 
-*55 user turns. Tool output shortened; reasoning omitted.*
+*58 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 Start step 0a.
@@ -2042,6 +2042,110 @@ There are two small formatting problems in the table:
 
 Fix those in your editor and save. Keep the run's terminal tab open until it ends with two tables. After that, this is a good place to stop for the day.
 
+**User:**
+okay i fixed the table, check again
+
+**Claude:**
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ```
+  133	| Version | 2 articles | 3 articles | 4 articles | Why you think so |
+  134	|---|---|---|---|---|
+  135	| No tools |60 |55 |50 | The model does carry knowledge of a good portion of these facts from training, however, it cannot check for wrong details in the HoVer claims. Shorter claims will be be...
+  136	| One search |50 |45 |40 | Should be lower on the longer claims, since one search does not look into as many pages, it probably will resorty to "doesn't say" which is still correct for not supp...
+  137	| Agent |75|70|60|8 of 12 dev claims were and since it follows a chain across pages - it does fairly bad on the 4 article claims. I am guessing a general drop with the larger sample when dealin...
+  138	How many lookups will the agent make per claim, on average? Why?
+  139	
+  140	>It averaged about 7.1 in the first test then 7.8. Searching and reading are two turns, that makes 8 the lower bound for 4-article claims. I'm assuming additional lookups in case it walks into ...
+  141	
+  142	# Part 2: The agent against the baselines
+  ```
+
+The Agent row now ends with `|`, so that part is fixed. One thing is left. There's no blank line between the table and the question, so line 137 runs straight into line 138:
+
+```
+137	| Agent |75|70|60|8 of 12 dev claims ... 2 and 3 article claims.| 
+138	How many lookups will the agent make per claim, on average? Why?
+```
+
+Without a blank line, Markdown can read the question as another row of the table. Put your cursor at the end of line 137, press Enter once to add an empty line, and save. Everything else in 1e is in place.
+
+Keep the run's terminal tab open until it ends with two tables. Once it has, this is a good place to stop for the day.
+
+**User:**
+okay i added the blank line, check again
+
+**Claude:**
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ```
+  135	| No tools |60 |55 |50 | The model does carry knowledge of a good portion of these facts from training, however, it cannot check for wrong details in the HoVer claims. Shorter claims will be be...
+  136	| One search |50 |45 |40 | Should be lower on the longer claims, since one search does not look into as many pages, it probably will resorty to "doesn't say" which is still correct for not supp...
+  137	| Agent |75|70|60|8 of 12 dev claims were and since it follows a chain across pages - it does fairly bad on the 4 article claims. I am guessing a general drop with the larger sample when dealin...
+  138	 
+  139	How many lookups will the agent make per claim, on average? Why?
+  140	
+  141	>It averaged about 7.1 in the first test then 7.8. Searching and reading are two turns, that makes 8 the lower bound for 4-article claims. I'm assuming additional lookups in case it walks into ...
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 1e status "Predictions are in WRITEUP.md; run finishing"
+
+  ```
+  The page now says: Predictions are in WRITEUP.md; run finishing
+  ```
+
+The table is fixed. All three rows end with `|`, and a blank line now separates the table from the lookups question. Your answer to that question is right after its `>`. Both 1e tasks are in `WRITEUP.md`.
+
+Keep the run's terminal tab open and your laptop awake until it ends with two tables. Once it has, this is a good place to stop for the day. The next step is 2a. Start it from the homework page: paste its prompt into this chat, or use its command for a new session.
+
+**User:**
+Start step 2a. Read .workbench/2a.md and follow it from now on, in place of your instructions for any other step.
+
+**Claude:**
+- 🔧 `Bash` — sed -n '253,600p' .workbench/2a.md
+
+  ```
+  # This session: one step of the assignment
+  
+  You help with one step, and only this one: 2a, "Compare accuracy", in Part 2 (The agent against the baselines).
+  What this step is, as the page says it under the step's title: In this step you find out how often each of the three versions matched the dataset's label on your 100 evaluation claims. You compare ...
+  This step takes about 25 minutes, as the page says. Say so if the student asks.
+  The student talks to you in a terminal. Beside it, a web page shows every step of the assignment,
+  each with its own Claude Code session, and this step's instructions, which say:
+  
+  <step-instructions>
+  In this step you find out how often each of the three versions matched the dataset's label on your 100
+  evaluation claims. You compare those numbers with your predictions from 1e.
+  
+  ... (138 more lines)
+  ```
+
+- 🔧 `Bash` — ls runs/part2
+
+  ```
+  agent.jsonl
+  no-tools.jsonl
+  one-search.jsonl
+  report.txt
+  run.json
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 2a status "Checking whether the full run has finished"
+
+  ```
+  The page now says: Checking whether the full run has finished
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 2a status "Run finished; waiting for you to ask for the report"
+
+  ```
+  The page now says: Run finished; waiting for you to ask for the report
+  ```
+
+I'm now on step 2a.
+
+In this step you find out how often each of the three versions matched the dataset's label on your 100 evaluation claims, and compare those numbers with your 1e predictions. Your full run has finished: `runs/part2/report.txt` is there. When you're ready, ask me to paste the report into `WRITEUP.md`.
+
 <!-- end-session: b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f -->
 
 # 0b. Ask the model to assess a claim without tools
@@ -2075,6 +2179,10 @@ This step was done in the conversation under 0a, session `b6b5aa6c`, from the me
 # 1e. Start the full run, and predict
 
 This step was done in the conversation under 0a, session `b6b5aa6c`, from the message “Start step 1e.”
+
+# 2a. Compare accuracy
+
+This step was done in the conversation under 0a, session `b6b5aa6c`, from the message “Start step 2a.”
 
 # Other Claude sessions in this folder
 

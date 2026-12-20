@@ -134,8 +134,8 @@ Predict the share of claims each version will get right (its verdict matches the
 |---|---|---|---|---|
 | No tools |60 |55 |50 | The model does carry knowledge of a good portion of these facts from training, however, it cannot check for wrong details in the HoVer claims. Shorter claims will be better predicitons than those with longer factual reasoning required |
 | One search |50 |45 |40 | Should be lower on the longer claims, since one search does not look into as many pages, it probably will resorty to "doesn't say" which is still correct for not supported cliams. |
-| Agent |75|70|60|8 of 12 dev claims were and since it follows a chain across pages - it does fairly bad on the 4 article claims. I am guessing a general drop with the larger sample when dealing with the 2 and 3 article claims.
-| 
+| Agent |75|70|60|8 of 12 dev claims were and since it follows a chain across pages - it does fairly bad on the 4 article claims. I am guessing a general drop with the larger sample when dealing with the 2 and 3 article claims.|
+ 
 How many lookups will the agent make per claim, on average? Why?
 
 >It averaged about 7.1 in the first test then 7.8. Searching and reading are two turns, that makes 8 the lower bound for 4-article claims. I'm assuming additional lookups in case it walks into a wrong guess earlier on as we've seen. The 3-atrticle claims did not take more than the 2-article. My guess is about 10 for 4-article and 5-6 for 2 & 3 article.
