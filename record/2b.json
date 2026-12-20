@@ -1,0 +1,47 @@
+{
+  "step": "2b",
+  "title": "Check the evidence yourself",
+  "session_id": null,
+  "conversations": [],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "Your table and answers are in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "Fill in one row for each of the first five claims in your full run, in the order of the claims file, where the agent's verdict is *supported* or *refuted*.",
+      "answer": "1 | Greg Rolie and Rob Tyner, are not a keyboardist | Refuted | No | Yes | The quote \"Gregg Alan Rolie is an American keyboardits,\" is contradictory to the claim. Supported here works if both of them are not keyboardists. The agent's reasoning seems sound overall.\n2 | Patrick Mercer was suspended in April | Refuted | No | Yes | Confirms the parts about Jenrick byeing Eye manor and winning the Newark seat and Fiona Jones winning Newark in 1997. In the first part, it quotes that report called for a 6-month suspension and Mercer resigned before that. The agent, therefore, reads this strictly but still backs it with relevant quotes.\n3 | Queen Medb of Connacht made her invasion | supported | Yes | Mostly | It quotes the Táin as a war against Ulster by Queen Medb of Connacht and that Ulster Scots is the dialect of Scots spoken in parts of Ulster. None of the quotes mention Ulster being in the north part of Ireland, that seems to be pulled from the model's own training. It did note that Wikipedia does not call Ulster another lanugage but a dialect.\n4 | John McTiernan is the director of 1999 American heist film | Refuted | Yes | Yes | It quote's that the film was directed by John McTiernan and stars Pierce Brosnan, Rene Russo, and Dennis Leary. It accepts that it never confirmed J. Paul Boehmer's role and used three lookups on sections that did not add to the testing of the claim.\n5 | The Formula One World Champion is the winner of the 1963 Lombank Trophy | Supported | Yes | Yes | It quotes that the race was won by British driver Graham Hill who won two Formula One World Drivers' Championship Titles. It does include how if champion referes to Jim Clark instad, then the claim is false.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?",
+      "answer": "Three of five matched the dataset's label (rows 3,4,5). THe quoted evidence supports the verdict. Row 3, however, relies on a fact pulled from memory. Interestingly, in row 1 the claim's wording says Rolie is not a keyboardist, but the agent still quotes that he is. The dataset labels are more vague in these cases, making the reasoning fairly sound.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Is accuracy alone a good measure of this agent? Why or why not?",
+      "answer": "Alone, it is not a good measure of an agent. Accuracy only looks into whether a verdict matches the dataset label, not the vidence finding process behind it that the agent carried ouit. It is not nuanced enought to count vagueness pointed by agent's in its choice of verdict and does not look into how the verdict is backed by quotes from pages the agent has read/not read.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "mark",
+      "reached": [
+        "Your table and answers are in WRITEUP.md"
+      ],
+      "time": "2026-12-19T21:52:54-06:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-19T21:54:41-06:00",
+      "kind": "status",
+      "text": "Step 2b table and answers are in WRITEUP.md"
+    }
+  ],
+  "turns": 0
+}

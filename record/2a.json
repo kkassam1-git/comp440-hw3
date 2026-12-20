@@ -91,6 +91,90 @@
       "kind": "asked",
       "text": "okay i fixed them, check again",
       "time": "2026-12-19T21:29:22-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay this is done",
+      "time": "2026-12-19T21:52:57-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "oh i just read in on the website and went through, it's already filled out - here is the prompt regardless: Start step 2b. Read .workbench/2b.md and follow it from now on, in place of your instructions for any other step.",
+      "time": "2026-12-19T21:54:00-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Looked at .workbench/2b.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T21:54:01-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Find the 2b section in WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T21:54:03-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "okay i fixed it, check again",
+      "time": "2026-12-19T21:54:38-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "im not doing the extra credit",
+      "time": "2026-12-19T21:54:59-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Show the README's Submitting section",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T21:55:00-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Read the git log",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T21:55:02-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "give me the link to open the fork",
+      "time": "2026-12-19T21:55:26-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran git remote",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T21:55:27-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Checked git status",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T21:55:29-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "commit appears what is next",
+      "time": "2026-12-19T21:56:10-06:00"
+    },
+    {
+      "kind": "asked",
+      "text": "is the repo public",
+      "time": "2026-12-19T21:56:48-06:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Check whether the fork on GitHub is public or private",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-19T21:56:50-06:00"
     }
   ],
   "told_the_page": [
@@ -108,7 +192,12 @@
       "time": "2026-12-19T20:53:19-06:00",
       "kind": "status",
       "text": "Report pasted; waiting for your three answers"
+    },
+    {
+      "time": "2026-12-19T21:52:58-06:00",
+      "kind": "status",
+      "text": "Step 2a report and answers are in WRITEUP.md"
     }
   ],
-  "turns": 4
+  "turns": 11
 }

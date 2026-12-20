@@ -9,7 +9,7 @@ Claude's reasoning is left out. Don't edit it by hand; the page writes it again.
 <!-- transcript-session: b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f | 2026-12-13T23:23:44.562Z -->
 ## Session `b6b5aa6c` — 2026-12-13 23:23:44
 
-*61 user turns. Tool output shortened; reasoning omitted.*
+*68 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 Start step 0a.
@@ -2277,6 +2277,174 @@ Both fixes are in. Line 173 now gives 55% as your no-tools prediction for 3-arti
 One thing to know about the new sentence: the report gives only the agent's overall average, 5.1 lookups. It doesn't break lookups down by number of articles, so I can't check your figures of 6.0 and about 4.7 against it. If you took them from the results viewer, check that they match what it shows there.
 
 After that, the next step is 2b. Start it from the homework page: paste its prompt into this chat, or use its command for a new session.
+
+**User:**
+okay this is done
+
+**Claude:**
+- 🔧 `Bash` — python3 .workbench/page.py 2a status "Step 2a report and answers are in WRITEUP.md"
+
+  ```
+  The page now says: Step 2a report and answers are in WRITEUP.md
+  ```
+
+Your report and all three 2a answers are in `WRITEUP.md`, and `runs/part2/report.txt` exists. The next step is 2b, Check the evidence yourself. Start it from the homework page: paste its prompt into this chat, or use its command for a new session.
+
+**User:**
+oh i just read in on the website and went through, it's already filled out - here is the prompt regardless: Start step 2b. Read .workbench/2b.md and follow it from now on, in place of your instructions for any other step.
+
+**Claude:**
+- 🔧 `Bash` — sed -n '253,600p' .workbench/2b.md
+
+  ```
+  # This session: one step of the assignment
+  
+  You help with one step, and only this one: 2b, "Check the evidence yourself", in Part 2 (The agent against the baselines).
+  What this step is, as the page says it under the step's title: In this step you find out whether the agent's quoted evidence really supports its verdicts.
+  This step takes about 35 minutes, as the page says. Say so if the student asks.
+  The student talks to you in a terminal. Beside it, a web page shows every step of the assignment,
+  each with its own Claude Code session, and this step's instructions, which say:
+  
+  <step-instructions>
+  In this step you find out whether the agent's quoted evidence really supports its verdicts.
+  
+  **Words in this step:** The *evidence* is the sentences the agent quoted from Wikipedia.
+  ... (138 more lines)
+  ```
+
+- 🔧 `Bash` — grep -n "## 2b\.\|# Part 3" WRITEUP.md
+
+  ```
+  183:## 2b. Check the evidence yourself
+  203:# Part 3 (extra credit): Why the agent fails, and one change
+  ```
+
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ```
+  183	## 2b. Check the evidence yourself
+  184	
+  185	Fill in one row for each of the first five claims in your full run, in the order of the claims file, where the agent's verdict is *supported* or *refuted*.
+  186	
+  187	| # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
+  188	|---|---|---|---|---|---|
+  189	| 1 | Greg Rolie and Rob Tyner, are not a keyboardist|Refuted |No |Yes | The quote "Gregg Alan Rolie is an American keyboardits," is contradictory to the claim. Supported here works if both of ...
+  190	| 2 | Patrick Mercer was suspended in April|r Refuted |No |Yes |Confirms the parts about Jenrick byeing Eye manor and winning the Newark seat and Fiona Jones winning Newark in 1997. In the firs...
+  191	| 3 | Queen Medb of Connacht made her invasion |supported |Yes |Mostly |It quotes the Táin as a war against Ulster by Queen Medb of Connacht and that Ulster Scots is the dialect of Scots spoken...
+  192	| 4 | John McTiernan is the director of 1999 American heist film | Refuted |Yes |Yes |It quote's that the film was directed by John McTiernan and stars Pierce Brosnan, Rene Russo, and Dennis Le...
+  193...
+  ... (8 more lines)
+  ```
+
+I'm now on step 2b. You've already done it: I looked at the 2b section of `WRITEUP.md`. All five table rows are filled in, and both questions have an answer right after their `>`. I'm not judging what any of them say, because they're yours.
+
+One small thing: in row 2, line 190, the "Agent's verdict" cell reads `r Refuted`, with a stray `r` before the word. You may want to delete it in your editor.
+
+When 2b is ticked, the page commits and pushes your work as `Part 2 done`. You then submit it yourself, as the README's Submitting section says. Part 3 is extra credit. If you do it, submit after Part 3, and start it with step 3a from the homework page: paste its prompt into this chat, or use its command for a new session.
+
+**User:**
+okay i fixed it, check again
+
+**Claude:**
+- 🔧 `Read` — /Users/kaifkassam/Desktop/Semester 7/Collective Intelligence/Github/comp440-hw3/WRITEUP.md
+
+  ```
+  190	| 2 | Patrick Mercer was suspended in April| Refuted |No |Yes |Confirms the parts about Jenrick byeing Eye manor and winning the Newark seat and Fiona Jones winning Newark in 1997. In the first...
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 2b status "Step 2b table and answers are in WRITEUP.md"
+
+  ```
+  The page now says: Step 2b table and answers are in WRITEUP.md
+  ```
+
+Fixed: row 2's verdict cell now reads `Refuted`. Your 2b table and both answers are all in place.
+
+Once the page ticks 2b, it commits and pushes your work as `Part 2 done`. Then submit it yourself, as the README's Submitting section says. If you're doing the extra credit, submit after Part 3 instead. Part 3 starts with step 3a on the homework page: paste its prompt into this chat, or use its command for a new session.
+
+**User:**
+im not doing the extra credit
+
+**Claude:**
+- 🔧 `Bash` — grep -n -i -A 20 "## Submitting" README.md
+
+  ```
+  157:## Submitting
+  158-
+  159-Submit once, when Parts 0 to 2 are done, and Part 3 too if you do the extra credit, through the
+  160-[assignment submission form](https://forms.gle/mgKcnqzTGxNaGvteA): choose "Homework submission", then
+  161-"HW3", and give your repository's address. First check on GitHub that your fork shows the `Part 2 done`
+  162-commit, and `Part 3 done` if you did the extra credit, since I grade what is on GitHub.
+  163-
+  164-In your repository I look for:
+  165-
+  166-- `WRITEUP.md`, with every answer of Parts 0 to 2 filled in, and of Part 3 if you did the extra credit;
+  167-- your `instructions.md`;
+  168-- your loop, `my_loop.py`;
+  ... (9 more lines)
+  ```
+
+- 🔧 `Bash` — git log --oneline -5
+
+  ```
+  5bc310d Part 2 done
+  e8d2ca2 Part 1 updated
+  1e45987 Part 1 updated
+  69ff17b Part 1 done
+  bc6a208 Part 0 updated
+  ```
+
+Then you're done once you've submitted. The page has already committed your work as `Part 2 done`.
+
+To submit, as the README's Submitting section says:
+
+1. Open your fork on GitHub and check that it shows the `Part 2 done` commit. The instructor grades what is on GitHub.
+2. Go to the assignment submission form: https://forms.gle/mgKcnqzTGxNaGvteA
+3. Choose "Homework submission", then "HW3", and give your repository's address.
+
+The instructor looks in your repository for `WRITEUP.md`, `instructions.md`, `my_loop.py`, your claims in `data/`, your runs in `runs/`, and `TRANSCRIPT.md`. The page's commits already include all of these.
+
+You don't need to reply here.
+
+**User:**
+give me the link to open the fork
+
+**Claude:**
+- 🔧 `Bash` — git remote get-url origin
+
+  ```
+  git@github.com:kkassam1-git/comp440-hw3.git
+  ```
+
+- 🔧 `Bash` — git status -sb | head -1
+
+  ```
+  ## main...origin/main
+  ```
+
+Your fork is here:
+
+https://github.com/kkassam1-git/comp440-hw3
+
+Git says your local `main` is level with GitHub's copy, so the `Part 2 done` commit should be there. Check that it appears on the fork's page. Then give that same address in the submission form.
+
+**User:**
+commit appears what is next
+
+**Claude:**
+The last step is to submit. Open the form at https://forms.gle/mgKcnqzTGxNaGvteA, choose "Homework submission", then "HW3", and paste `https://github.com/kkassam1-git/comp440-hw3` as your repository's address. Once you send the form, HW3 is finished. You don't need to reply here.
+
+**User:**
+is the repo public
+
+**Claude:**
+- 🔧 `Bash` — gh repo view kkassam1-git/comp440-hw3 --json visibility
+
+  ```
+  {"visibility":"PUBLIC"}
+  ```
+
+Yes, your fork is public. GitHub reports its visibility as `PUBLIC`, so the instructor can open it from the address you give in the form.
 
 <!-- end-session: b6b5aa6c-e16b-4dc3-869e-69e1cd9fcc4f -->
 
